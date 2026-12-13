@@ -1,5 +1,7 @@
 # Shapes Project
 
+[Open the live demo](https://alex-aguilar-domingo.github.io/Shapes-Project/)
+
 Interactive geometry editor by Alejandro Aguilar Domingo. Each shape has its own page and two construction methods.
 
 ![Rectangle editor with the original outline and transformed measurements](editor-preview.jpg)
