@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F0E12">
+  <title>Triangle — Shapes Project</title>
+  <link rel="stylesheet" href="web.css">
+  <script src="editor.js" defer></script>
+</head>
+<body data-shape="triangle">
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="index.html"><span aria-hidden="true"></span> Shapes Project</a>
+      <nav aria-label="Main navigation"><a href="index.html#gallery">Gallery</a></nav>
+    </div>
+  </header>
+  <main class="wrap editor">
+    <h1>Triangle</h1>
+    <nav class="shape-links" aria-label="Choose a shape">
+        <a href="rectangle.html">Rectangle</a>
+        <a href="circle.html">Circle</a>
+        <a href="triangle.html" aria-current="page">Triangle</a>
+        <a href="heart.html">Heart</a>
+    </nav>
+    <noscript><p>Enable JavaScript to draw and move shapes on the coordinate plane.</p></noscript>
+    <div class="editor-layout" id="editor" hidden>
+      <div class="editor-controls">
+        <form id="create-shape">
+          <h2>Draw</h2>
+          <label for="method">Construction method</label>
+          <select id="method"></select>
+          <div class="fields" id="parameters"></div>
+          <button class="button button-dark" type="submit">Draw triangle</button>
+          <p class="editor-message" id="creation-status" role="status"></p>
+        </form>
+        <form id="move-shape">
+          <h2>Move</h2>
+          <div class="fields">
+            <label>Change in X <input type="number" name="dx" value="0" step="any" min="-10000" max="10000" required></label>
+            <label>Change in Y <input type="number" name="dy" value="0" step="any" min="-10000" max="10000" required></label>
+          </div>
+          <label class="editor-check"><input id="snap" type="checkbox"> Snap dragging to grid</label>
+          <div class="editor-actions">
+            <button class="button button-dark" type="submit">Move triangle</button>
+            <button class="button button-outline" id="reset-position" type="button">Reset position</button>
+          </div>
+          <p class="editor-message" id="movement-status" role="status"></p>
+        </form>
+        <form id="transform-shape">
+          <h2>Transform</h2>
+          <div class="fields">
+            <label>Scale (%) <input name="factor" type="number" step="any" min="10" max="500" value="100" required></label>
+            <label>Rotation (°) <input name="rotation" type="number" step="any" min="-360" max="360" value="0" required></label>
+          </div>
+          <div class="editor-actions">
+            <button class="button button-dark" type="submit">Apply</button>
+            <button class="button button-outline" id="reset-transform" type="button">Reset transform</button>
+          </div>
+          <p class="editor-message" id="transform-status" role="status"></p>
+        </form>
+      </div>
+      <section class="plot-panel" aria-labelledby="plot-heading">
+        <h2 id="plot-heading">Coordinate plane</h2>
+        <p class="plot-help">Drag the shape to move it, or use the X and Y fields for an exact move.</p>
+        <svg id="plot" viewBox="0 0 640 440" role="img" aria-labelledby="plot-heading coordinates"></svg>
+        <label class="editor-check"><input id="show-original" type="checkbox" checked> Show original outline</label>
+        <dl id="measurements"></dl>
+        <p id="coordinates"></p>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><span>Shapes Project</span><a href="index.html#gallery">Back to gallery ↑</a></div></footer>
+</body>
+</html>

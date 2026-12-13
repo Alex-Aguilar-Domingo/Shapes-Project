@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F0E12">
+  <title>Shapes Project — Interactive CSS Gallery</title>
+  <link rel="stylesheet" href="web.css">
+  <script src="web.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#top"><span aria-hidden="true"></span> Shapes Project</a>
+      <nav aria-label="Main navigation">
+        <a href="#gallery">Gallery</a>
+        <a href="#feedback">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="title">
+      <div>
+        <h1 id="title">Shapes<br><em>Project.</em></h1>
+        <p>Four geometric forms drawn with CSS. Choose a shape to construct it, move it and measure it on a coordinate plane.</p>
+        <a class="button button-light" href="#gallery">Explore the gallery <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div><span class="shape rectangle"></span></div>
+        <div><span class="shape circle"></span></div>
+        <div><span class="shape triangle"></span></div>
+        <div><span class="shape heart"></span></div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="gallery-heading">
+          <h2 id="gallery-title">The shape gallery</h2>
+          <div class="size-control" id="size-control" hidden>
+            <label for="size">Shape size <output id="size-value" for="size">100%</output></label>
+            <input id="size" type="range" min="50" max="125" step="5" value="100">
+          </div>
+        </div>
+        <nav class="shape-links" aria-label="Choose a shape">
+          <a href="rectangle.html">Rectangle</a>
+          <a href="circle.html">Circle</a>
+          <a href="triangle.html">Triangle</a>
+          <a href="heart.html">Heart</a>
+        </nav>
+
+        <div class="cards">
+          <article class="card" id="Rectangle" tabindex="-1">
+            <div class="stage stage-rectangle" aria-hidden="true"><span class="shape rectangle"></span></div>
+            <div class="caption"><h3><a href="rectangle.html">Rectangle</a></h3><p>Four right angles and equal opposite sides.</p></div>
+          </article>
+          <article class="card" id="Circle" tabindex="-1">
+            <div class="stage stage-circle" aria-hidden="true"><span class="shape circle"></span></div>
+            <div class="caption"><h3><a href="circle.html">Circle</a></h3><p>Every point on the edge is equally far from the center.</p></div>
+          </article>
+          <article class="card" id="Triangle" tabindex="-1">
+            <div class="stage stage-triangle" aria-hidden="true"><span class="shape triangle"></span></div>
+            <div class="caption"><h3><a href="triangle.html">Triangle</a></h3><p>Three sides meet at three vertices.</p></div>
+          </article>
+          <article class="card" id="Heart" tabindex="-1">
+            <div class="stage stage-heart" aria-hidden="true"><span class="shape heart"></span></div>
+            <div class="caption"><h3><a href="heart.html">Heart</a></h3><p>Two rounded lobes meet at a pointed base.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="feedback wrap" id="feedback" aria-labelledby="feedback-title">
+      <div>
+        <h2 id="feedback-title">How did we shape up?</h2>
+        <p>Rate the project and share your feedback with its creator.</p>
+      </div>
+      <form id="formulario" method="post" data-endpoint="https://formspree.io/f/xljnbere" data-max-words="150">
+        <div class="fields">
+          <label for="name">Name <input type="text" id="name" name="name" autocomplete="name" required></label>
+          <label for="email">Email <input type="email" id="email" name="email" autocomplete="email" required></label>
+          <label for="telephone">Phone (optional) <input type="tel" id="telephone" name="telephone" autocomplete="tel"></label>
+          <label for="date">Date (optional) <input type="date" id="date" name="date"></label>
+        </div>
+        <fieldset>
+          <legend>How would you rate this website?</legend>
+          <div class="ratings">
+            <label for="bad"><input type="radio" id="bad" name="level" value="bad" required> Bad</label>
+            <label for="middle"><input type="radio" id="middle" name="level" value="middle"> Average</label>
+            <label for="pro"><input type="radio" id="pro" name="level" value="pro"> Pro</label>
+          </div>
+        </fieldset>
+        <div class="feedback-message">
+          <label for="message">Comments (optional)</label>
+          <textarea id="message" name="message" rows="5" aria-describedby="message-count"></textarea>
+          <p id="message-count">0 / 150 words</p>
+        </div>
+        <label class="consent" for="normas"><input type="checkbox" id="normas" name="normas" required> I agree to send my feedback to the project creator.</label>
+        <button class="button button-dark" type="submit" disabled>Send feedback <span aria-hidden="true">→</span></button>
+        <noscript><p>Enable JavaScript to send your feedback.</p></noscript>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><span>Shapes Project</span><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>
