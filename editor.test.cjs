@@ -14,6 +14,7 @@ class Element {
   classList = { add() {}, remove() {}, contains: (name) => name === this.class };
 
   add() {}
+  getAttribute(name) {return this[name];}
   append(...children) { this.children.push(...children); }
   setAttribute(name, value) { this[name] = value; }
   replaceChildren() { this.children = []; }
@@ -34,10 +35,10 @@ function openEditor(kind) {
   const transform = element('#transform-shape');
   const transformValues = {
     factor: { valueAsNumber: 200 },
-    rotation: ['rectangle', 'triangle'].includes(kind) ? { valueAsNumber: 90 } : null,
+    rotation: ['rectangle', 'triangle'].includes(kind) ? { valueAsNumber: 90, parentElement:{} } : null,
   };
   transform.elements = { namedItem: (name) => transformValues[name] };
-  vm.runInNewContext(source, {
+  vm.runInNewContext(source, { window:new Element(),
     document: {
       body: { dataset: { shape: kind } },
       querySelector: element,
@@ -90,4 +91,44 @@ test('rectangle: a 90° rotation keeps the center and rotates the vertices', () 
   transform.trigger('submit');
   assert.equal(coordinates(), 'Vertices: (5, -1) · (5, 5) · (1, 5) · (1, -1)');
   assert.ok(element('#plot').children.some((child) => child.class === 'plot-original'));
+});
+
+for (const kind of ['rectangle','triangle','heart','circle']) {
+  test(kind + ': stretching after transformation changes area and resets', () => {
+    const {element,transform,plot,area} = openEditor(kind);
+    const initial = area();
+    transform.trigger('submit');
+    const before = area();
+    const target = plot.children.find(child => child.class === 'handle');
+    target.getAttribute = key => target[key];
+    plot.trigger('pointerdown',{pointerId:2,button:0,target,clientX:0,clientY:0});
+    plot.trigger('pointermove',{pointerId:2,clientX:30,clientY:15});
+    plot.trigger('pointerup',{pointerId:2});
+    assert.notEqual(area(),before);
+    assert.ok(Number(area()) > 0);
+    element('#reset-transform').trigger('click');
+    assert.equal(area(),initial);
+  });
+}
+
+test('multiple figures retain separate colors and measurements', () => {
+  const {element,plot,area}=openEditor('circle');
+  const first=area();
+  for (const [clientX,clientY] of [[30,40],[100,40],[130,80],[90,110],[30,100]]) {
+    plot.trigger('dblclick',{clientX,clientY});
+  }
+  element('#finish').trigger('click');
+  assert.equal(plot.children.filter(n=>n.class==='plot-shape').length,2);
+  assert.equal(plot.children.filter(n=>n.class==='handle').length,5);
+  const input=element('#paint');
+  input.value='#204060';
+  input.trigger('input');
+  const choose=value=>element('#objects').trigger('change',{target:{value}});
+  choose(1);
+  assert.equal(area(),first);
+  assert.equal(input.value,'#c77a9b');
+  choose(2);
+  assert.equal(input.value,'#204060');
+  element('#remove').trigger('click');
+  assert.equal(area(),first);
 });

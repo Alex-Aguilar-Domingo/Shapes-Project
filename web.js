@@ -1,16 +1,3 @@
-const gallery = document.querySelector('#gallery');
-const size = document.querySelector('#size');
-const sizeValue = document.querySelector('#size-value');
-
-function updateShapeSize() {
-  gallery.style.setProperty('--shape-scale', size.valueAsNumber / 100);
-  sizeValue.value = `${size.value}%`;
-}
-
-size.addEventListener('input', updateShapeSize);
-updateShapeSize();
-document.querySelector('#size-control').hidden = false;
-
 const form = document.querySelector('#formulario');
 const status = document.querySelector('#form-status');
 const send = form.querySelector('button');
@@ -22,7 +9,7 @@ const endpoint = form.dataset.endpoint.trim();
 function updateWordCount() {
   const count = (message.value.match(/\S+/gu) ?? []).length;
   messageCount.textContent = `${count} / ${maxWords} words`;
-  message.setCustomValidity(count > maxWords ? `Use ${maxWords} words or fewer.` : '');
+  message.setCustomValidity(count > maxWords ? shapeText(`Use ${maxWords} words or fewer.`) : '');
 }
 
 message.addEventListener('input', updateWordCount);

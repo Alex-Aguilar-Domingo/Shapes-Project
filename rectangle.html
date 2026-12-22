@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0F0E12">
   <title>Rectangle — Shapes Project</title>
   <link rel="stylesheet" href="web.css">
+  <script src="settings.js" defer></script>
   <script src="editor.js" defer></script>
 </head>
 <body data-shape="rectangle">
@@ -27,6 +28,7 @@
     <div class="editor-layout" id="editor" hidden>
       <div class="editor-controls">
         <form id="create-shape">
+          <label class="paint">Figure color <input type="color" id="paint" value="#c77a9b"></label>
           <h2>Draw</h2>
           <label for="method">Construction method</label>
           <select id="method"></select>
@@ -42,7 +44,7 @@
           </div>
           <label class="editor-check"><input id="snap" type="checkbox"> Snap dragging to grid</label>
           <div class="editor-actions">
-            <button class="button button-dark" type="submit">Move rectangle</button>
+            <button class="button button-dark" type="submit">Move figure</button>
             <button class="button button-outline" id="reset-position" type="button">Reset position</button>
           </div>
           <p class="editor-message" id="movement-status" role="status"></p>
@@ -61,8 +63,23 @@
         </form>
       </div>
       <section class="plot-panel" aria-labelledby="plot-heading">
-        <h2 id="plot-heading">Coordinate plane</h2>
-        <p class="plot-help">Drag the shape to move it, or use the X and Y fields for an exact move.</p>
+        <div class="plot-title"><h2 id="plot-heading">Coordinate plane</h2>
+          <button type="button" id="expand" aria-pressed="false">Expand</button>
+        </div>
+        <div class="tools">
+          <label>Figure <select id="objects"></select></label>
+          <label>Color <input type="color" id="quick" value="#c77a9b"></label>
+          <button id="new-poly">+ Polygon</button>
+          <button id="remove" disabled>Delete</button>
+          <span id="drawing" hidden>
+            <strong id="count"></strong>
+            <button id="undo">Undo point</button>
+            <button id="finish">Close polygon</button>
+            <button id="cancel">Cancel</button>
+          </span>
+        </div>
+        <p class="plot-help">Double-click to add vertices. Drag a figure to move it or a dot to reshape it.</p>
+        <p role="status" id="hint"></p>
         <svg id="plot" viewBox="0 0 640 440" role="img" aria-labelledby="plot-heading coordinates"></svg>
         <label class="editor-check"><input id="show-original" type="checkbox" checked> Show original outline</label>
         <dl id="measurements"></dl>

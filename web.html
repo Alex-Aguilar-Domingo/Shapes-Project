@@ -1,4 +1,35 @@
 <!doctype html>
+<!--
+  SHAPES PROJECT · Guía del código
+
+  web.html conserva el enlace antiguo. La etiqueta meta con http-equiv="refresh"
+  abre index.html al instante. Para modificar la portada, edita index.html.
+
+  index.html contiene la galería y el formulario de opiniones. web.js cuenta
+  las palabras, valida los datos y envía el formulario a Formspree mediante fetch.
+  web.css define los estilos, las figuras de la galería y la vista ampliada.
+
+  settings.js añade el menú de ajustes, traduce los textos y guarda el idioma
+  y el tema en localStorage. La clase dark activa los colores del modo oscuro.
+
+  rectangle.html, triangle.html, circle.html y heart.html comparten editor.js.
+  El atributo data-shape del body indica qué figura y qué métodos de
+  construcción se cargan al abrir cada página.
+
+  En editor.js, geometry contiene la forma editable y originalShape conserva
+  la inicial. currentGeometry() aplica escala, giro y desplazamiento.
+  render() dibuja la cuadrícula y las figuras en SVG y actualiza las medidas.
+  makeView() convierte las coordenadas del plano en posiciones de pantalla.
+  El eje Y del SVG crece hacia abajo, al contrario que el del plano cartesiano.
+
+  Al arrastrar el interior se mueve la figura. Al arrastrar un punto, stretch()
+  cambia su forma. Cada doble clic añade un vértice a draft. finishDraft()
+  comprueba que el polígono tenga área y que sus lados no se crucen.
+  active identifica la figura seleccionada. El mapa others guarda las demás
+  con sus colores y transformaciones mientras la página sigue abierta.
+
+  Para ejecutar las pruebas desde esta carpeta, usa node editor.test.cjs.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
