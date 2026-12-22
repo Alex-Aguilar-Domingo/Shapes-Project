@@ -18,7 +18,7 @@ Open `index.html` in a browser or run `python3 -m http.server 8000` from this fo
 
 ## From Java to the web
 
-The Java console exercise represented axis-aligned rectangles with opposite corners and translated them by adding an X/Y offset. This version keeps those operations and extends them to four shapes. JavaScript computes geometry and measurements, SVG draws them on a Cartesian plane, and CSS supplies the original five-color palette. The site uses static HTML, CSS and JavaScript. Formspree handles feedback delivery.
+A Java console exercise represented axis-aligned rectangles with opposite corners and translated them by adding an X/Y offset. This version keeps those operations and extends them to four shapes. JavaScript computes geometry and measurements, SVG draws them on a Cartesian plane, and CSS supplies the original five-color palette. The site uses static HTML, CSS and JavaScript. Formspree handles feedback delivery.
 
 ## Tests
 
